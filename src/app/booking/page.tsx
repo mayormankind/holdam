@@ -154,6 +154,13 @@ function BookingView() {
         <p className="mt-3 text-lg text-ink-soft">
           {booking.businessName} · booked by {booking.customerName}
         </p>
+        <div className="mt-6 max-w-2xl rounded-2xl border border-amber-warm/40 bg-amber-soft/60 p-4 text-sm leading-relaxed text-ink">
+          <span className="font-bold text-pine">Demo mode.</span> Stellar testnet only, no
+          real money. Refresh is safe, deadlines are fixed times and the countdown is only
+          a display. In a different browser the rules and proof load, but actions stay
+          disabled because demo keys live in the browser that created this booking.
+          Production uses each party wallet.
+        </div>
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_400px]">
@@ -228,7 +235,9 @@ function BookingView() {
             <h2 className="text-xl font-bold text-pine">Rules timeline</h2>
             <p className="mt-1 text-sm text-ink-soft">
               These times are encoded in the Stellar claimable balance itself. The network
-              enforces them, this page only explains them.
+              enforces them, this page only explains them. Between the cancellation
+              deadline and service time, neither side can take the deposit. That locked
+              period protects the date.
             </p>
             <div className="mt-6">
               <RulesTimeline booking={booking} nowSec={nowSec} />
@@ -322,7 +331,7 @@ function BookingView() {
               </button>
               <p className="text-sm leading-relaxed text-cream/80">
                 {status.canMerchantClaim
-                  ? "Service window is open. The code is the app level gate, the time rule is enforced on chain."
+                  ? "Service window is open. The code is the app level gate, the time rule is enforced on chain. If the customer refuses the code, this MVP has no dispute path yet, that limit is named in the FAQ and README."
                   : "Claim opens at service time. Early claims are rejected by Stellar itself."}
               </p>
             </div>

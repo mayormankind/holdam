@@ -58,3 +58,18 @@ export function loadLastBooking(): Booking | null {
   const id = localStorage.getItem(LAST_BOOKING);
   return id ? loadBooking(id) : null;
 }
+
+/**
+ * Reset demo. Removes every Holdam key, code, and booking record from this
+ * browser. After this, testnet deposits created here can no longer be
+ * claimed or reclaimed from this app, because the demo keys are gone.
+ */
+export function clearDemoData(): number {
+  const doomed: string[] = [];
+  for (let i = 0; i < localStorage.length; i += 1) {
+    const key = localStorage.key(i);
+    if (key && key.startsWith("holdam:")) doomed.push(key);
+  }
+  doomed.forEach((key) => localStorage.removeItem(key));
+  return doomed.length;
+}
