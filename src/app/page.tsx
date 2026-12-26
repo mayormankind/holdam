@@ -77,6 +77,7 @@ export default function Home() {
   const [created, setCreated] = useState<{ booking: Booking; code: string } | null>(null);
   const [resetArmed, setResetArmed] = useState(false);
   const [resetDone, setResetDone] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [nowSec, setNowSec] = useState(0);
 
   useEffect(() => {
@@ -170,374 +171,680 @@ export default function Home() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-pine/20 bg-white px-4 py-3 text-base text-ink outline-none transition focus:border-amber-warm focus:ring-2 focus:ring-amber-warm/30";
-  const labelClass = "block text-sm font-semibold text-pine";
+    "w-full rounded-xl border-2 border-pine/15 bg-paper px-4 py-3 text-base text-ink outline-none transition focus:border-amber-warm focus:ring-4 focus:ring-amber-warm/20";
+  const labelClass = "mb-1.5 block text-sm font-bold text-pine";
+
+  const marqueeItems = [
+    "Caterers",
+    "Car rentals",
+    "Salons",
+    "Event halls",
+    "Photographers",
+    "Event planners",
+    "Makeup artists",
+    "Cake makers",
+  ];
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8">
-      <section className="py-10 sm:py-16">
-        <p className="text-sm font-bold uppercase tracking-widest text-amber-warm">
-          For caterers, rentals, salons and halls
-        </p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-pine sm:text-6xl">
-          Booking deposits neither side can run away with.
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
-          Agree the terms. Lock the deposit. The agreed rules, not trust, decide when the
-          money is released or returned. A customer books your Saturday, you hold the date
-          without fear, the customer pays without praying. Powered by Stellar, where early
-          claims are rejected by the network itself.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href="#create"
-            className="rounded-full bg-pine px-6 py-3 font-semibold text-amber-soft transition hover:bg-pine-soft"
-          >
-            Try a booking deposit
-          </a>
-          <a
-            href="#how"
-            className="rounded-full border border-pine/25 bg-white/70 px-6 py-3 font-semibold text-pine transition hover:bg-white"
-          >
-            How the rules work
-          </a>
-        </div>
-        <div className="mt-8 max-w-2xl rounded-2xl border border-amber-warm/40 bg-amber-soft/60 p-4 text-sm leading-relaxed text-ink">
-          <span className="font-bold text-pine">Demo mode.</span> Stellar testnet only, no
-          real money moves. Throwaway demo keys live in this browser only so you can play
-          both sides. In production each side signs with its own wallet.
+    <div className="w-full overflow-x-clip">
+      {/* HERO, poster block */}
+      <section className="relative bg-pine text-cream">
+        <div className="dot-grid absolute inset-0" aria-hidden />
+        <div
+          className="absolute -right-32 -top-32 h-96 w-96 rounded-full border-[36px] border-amber-bright/20"
+          aria-hidden
+        />
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 px-5 pb-20 pt-12 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pb-28 lg:pt-20">
+          <div>
+            <p className="inline-block rounded-full bg-amber-bright px-4 py-1.5 text-sm font-black text-pine-deep">
+              For caterers, rentals, salons and halls
+            </p>
+            <h1 className="mt-6 text-[clamp(2.9rem,8vw,5.6rem)] font-black leading-[0.98] tracking-tight">
+              Booking deposits{" "}
+              <span className="text-amber-bright">neither side</span> can run away with.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-cream/85 sm:text-xl">
+              Agree the terms. Lock the deposit. The rules decide when money moves, not
+              trust. You hold the Saturday without fear. Your customer pays without
+              praying.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a
+                href="#create"
+                className="rounded-full bg-amber-bright px-7 py-3.5 text-base font-black text-pine-deep shadow-[0_6px_0_#07271e] transition hover:translate-y-0.5 hover:shadow-[0_3px_0_#07271e]"
+              >
+                Try a booking deposit
+              </a>
+              <a
+                href="#how"
+                className="rounded-full border-2 border-cream/40 px-7 py-3.5 text-base font-bold text-cream transition hover:border-cream hover:bg-white/10"
+              >
+                See how it works
+              </a>
+            </div>
+            <p className="mt-8 flex max-w-xl items-start gap-2.5 text-sm leading-relaxed text-cream/75">
+              <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-amber-bright" aria-hidden />
+              <span>
+                <strong className="text-cream">Demo mode.</strong> Stellar testnet only, no
+                real money moves. Throwaway keys live in this browser so you can play both
+                sides. Production gives each side its own wallet.
+              </span>
+            </p>
+          </div>
+
+          {/* Deposit slip, the product */}
+          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <div className="relative rotate-2 rounded-t-2xl bg-paper text-ink shadow-[0_30px_60px_rgba(0,0,0,0.35)]">
+              <div className="p-6 sm:p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="font-mono text-xs font-bold tracking-[0.25em] text-ink-soft">
+                      HOLDAM DEPOSIT SLIP
+                    </p>
+                    <p className="mt-2 text-2xl font-black leading-tight text-pine">
+                      Ammy Small Chops
+                    </p>
+                    <p className="text-sm text-ink-soft">
+                      Small chops for 100 guests, Saturday party
+                    </p>
+                  </div>
+                  <span className="stamp shrink-0 text-lg text-stamp">Locked</span>
+                </div>
+                <div className="my-6 border-t-2 border-dashed border-pine/20" />
+                <dl className="space-y-3 font-mono text-sm">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-ink-soft">CUSTOMER</dt>
+                    <dd className="font-bold">Adaeze</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-ink-soft">CANCEL BY</dt>
+                    <dd className="text-right font-bold">
+                      {nowSec ? formatTime(cancelAt) : "5 mins from lock"}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-ink-soft">SERVICE</dt>
+                    <dd className="text-right font-bold">
+                      {nowSec ? formatTime(serviceAt) : "10 mins from lock"}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-ink-soft">GRACE ENDS</dt>
+                    <dd className="text-right font-bold">
+                      {nowSec ? formatTime(graceAt) : "20 mins from lock"}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-ink-soft">CODE</dt>
+                    <dd className="text-lg font-black tracking-[0.35em] text-pine">••••••</dd>
+                  </div>
+                </dl>
+                <div className="my-6 border-t-2 border-dashed border-pine/20" />
+                <div className="flex items-end justify-between gap-4">
+                  <div>
+                    <p className="font-mono text-xs font-bold tracking-[0.25em] text-ink-soft">
+                      DEPOSIT HELD BY RULES
+                    </p>
+                    <p className="mt-1 text-5xl font-black tracking-tight text-pine">
+                      25 <span className="text-xl">test XLM</span>
+                    </p>
+                  </div>
+                  <div className="barcode w-28 shrink-0 opacity-80" aria-hidden />
+                </div>
+              </div>
+              <div className="receipt-edge rotate-180" aria-hidden />
+            </div>
+            <div className="mt-6 flex flex-wrap gap-2.5 lg:absolute lg:-bottom-8 lg:-left-10 lg:mt-0 lg:max-w-[240px]">
+              <span className="rounded-full bg-cream px-4 py-2 text-sm font-black text-pine shadow-lg">
+                Customer reclaims early
+              </span>
+              <span className="rounded-full bg-amber-bright px-4 py-2 text-sm font-black text-pine-deep shadow-lg lg:ml-10">
+                Business claims after service
+              </span>
+              <span className="rounded-full bg-pine-deep px-4 py-2 text-sm font-black text-cream ring-2 ring-cream/40 lg:ml-4">
+                Neither side can run
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="how" className="py-6">
-        <h2 className="text-2xl font-bold text-pine sm:text-3xl">How Holdam works</h2>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              title: "1. Agree the booking",
-              body: "Business, service, deposit, cancellation deadline, service time. Both sides see the rules before money moves.",
-            },
-            {
-              title: "2. Secure the deposit",
-              body: "Customer locks the amount. It belongs to nobody until a rule opens. Screenshots and hope retire here.",
-            },
-            {
-              title: "3. Complete the booking",
-              body: "Business does the work. Customer confirms with a six digit completion code only they hold.",
-            },
-            {
-              title: "4. Release or reclaim",
-              body: "Business claims with the code after service. No-show or early cancellation, customer reclaims on the rule path.",
-            },
-          ].map((card) => (
-            <article
-              key={card.title}
-              className="rounded-3xl border border-pine/10 bg-white/80 p-6 shadow-sm"
-            >
-              <h3 className="text-lg font-bold text-pine">{card.title}</h3>
-              <p className="mt-2 leading-relaxed text-ink-soft">{card.body}</p>
-            </article>
+      {/* Marquee strip */}
+      <div className="overflow-hidden bg-amber-bright py-3.5 text-pine-deep" aria-label="Who Holdam is for">
+        <div className="marquee-track flex w-max items-center gap-8 pr-8">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex items-center gap-8" aria-hidden={copy === 1}>
+              {marqueeItems.map((item) => (
+                <span key={`${copy}-${item}`} className="flex items-center gap-8 whitespace-nowrap text-base font-black uppercase tracking-wide">
+                  {item}
+                  <span aria-hidden className="text-pine">✦</span>
+                </span>
+              ))}
+            </div>
           ))}
         </div>
+      </div>
+
+      {/* Problem, two fears */}
+      <section className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+        <h2 className="max-w-3xl text-[clamp(2.2rem,5.5vw,4rem)] font-black leading-[1.02] tracking-tight text-pine">
+          Two people. One Saturday. <span className="text-amber-warm">Zero trust.</span>
+        </h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <article className="card-lift rounded-[2rem] bg-white p-8 shadow-sm ring-1 ring-pine/10 sm:p-10">
+            <p className="font-mono text-sm font-bold tracking-[0.2em] text-amber-warm">
+              THE CUSTOMER FEAR
+            </p>
+            <p className="mt-5 text-3xl font-black leading-tight text-pine">
+              “I paid the deposit. The vendor vanished.”
+            </p>
+            <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+              Money sent to a stranger. Party ruined. Phone switched off. A vanished vendor
+              costs the customer the party itself.
+            </p>
+          </article>
+          <article className="card-lift rounded-[2rem] bg-pine p-8 text-cream shadow-sm sm:p-10">
+            <p className="font-mono text-sm font-bold tracking-[0.2em] text-amber-bright">
+              THE BUSINESS FEAR
+            </p>
+            <p className="mt-5 text-3xl font-black leading-tight">
+              “I held the date. The customer never showed.”
+            </p>
+            <p className="mt-4 text-lg leading-relaxed text-cream/85">
+              A full Saturday blocked on a promise. Other customers turned away. A no-show
+              costs the business the whole day.
+            </p>
+          </article>
+        </div>
+        <p className="mt-10 text-center text-2xl font-black tracking-tight text-pine sm:text-3xl">
+          Screenshots and hope retire here.
+        </p>
       </section>
 
-      <section className="py-10">
-        <h2 className="text-2xl font-bold text-pine sm:text-3xl">Protection rules, plainly</h2>
-        <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
-          Three paths. No fourth path where somebody quietly takes the money early.
+      {/* How it works, poster steps */}
+      <section id="how" className="bg-cream-deep/70">
+        <div className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+          <h2 className="text-[clamp(2.2rem,5.5vw,4rem)] font-black leading-[1.02] tracking-tight text-pine">
+            Agree. Lock. Serve. <span className="text-amber-warm">Settle.</span>
+          </h2>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                n: "01",
+                title: "Agree the booking",
+                body: "Business, service, deposit, deadlines. Both sides see the rules before money moves.",
+                cls: "bg-white text-pine ring-1 ring-pine/10",
+                num: "text-amber-warm",
+                bodyCls: "text-ink-soft",
+              },
+              {
+                n: "02",
+                title: "Lock the deposit",
+                body: "Customer locks the amount on Stellar. It belongs to nobody until a rule opens.",
+                cls: "bg-pine text-cream",
+                num: "text-amber-bright",
+                bodyCls: "text-cream/85",
+              },
+              {
+                n: "03",
+                title: "Serve, then code",
+                body: "Business does the work. Customer confirms with a six digit code only they hold.",
+                cls: "bg-amber-soft text-pine ring-1 ring-amber-warm/30",
+                num: "text-amber-warm",
+                bodyCls: "text-ink-soft",
+              },
+              {
+                n: "04",
+                title: "Release or reclaim",
+                body: "Business claims with the code. Early cancel or no-show, customer reclaims by rule.",
+                cls: "bg-white text-pine ring-1 ring-pine/10",
+                num: "text-amber-warm",
+                bodyCls: "text-ink-soft",
+              },
+            ].map((stepCard) => (
+              <article key={stepCard.n} className={`card-lift rounded-[2rem] p-8 ${stepCard.cls}`}>
+                <p className={`text-6xl font-black tracking-tight ${stepCard.num}`}>{stepCard.n}</p>
+                <h3 className="mt-6 text-2xl font-black leading-tight">{stepCard.title}</h3>
+                <p className={`mt-3 leading-relaxed ${stepCard.bodyCls}`}>{stepCard.body}</p>
+              </article>
+            ))}
+          </div>
+
+          {/* Architecture strip */}
+          <div className="mt-10 rounded-[2rem] bg-white p-8 ring-1 ring-pine/10 sm:p-10">
+            <div className="grid items-center gap-6 text-center sm:grid-cols-[1fr_auto_1fr_auto_1fr]">
+              {[
+                { title: "Your browser signs", body: "Keys stay on your device" },
+                { title: "Horizon submits", body: "Transaction reaches Stellar" },
+                { title: "Stellar enforces", body: "Early claims get rejected" },
+              ].map((node, i) => (
+                <div key={node.title} className="contents">
+                  {i > 0 && (
+                    <span key={`arrow-${node.title}`} aria-hidden className="hidden text-3xl font-black text-amber-warm sm:block">
+                      →
+                    </span>
+                  )}
+                  <div key={node.title}>
+                    <p className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-pine text-xl font-black text-amber-bright">
+                      {i + 1}
+                    </p>
+                    <p className="mt-3 text-lg font-black text-pine">{node.title}</p>
+                    <p className="text-sm text-ink-soft">{node.body}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-7 text-center font-semibold text-ink-soft">
+              No Holdam server holds the deposit or your keys. Built on transparent rules,
+              powered by Stellar claimable balances.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Protection rules bento */}
+      <section className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+        <h2 className="max-w-3xl text-[clamp(2.2rem,5.5vw,4rem)] font-black leading-[1.02] tracking-tight text-pine">
+          Three paths. <span className="text-amber-warm">No back door.</span>
+        </h2>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
+          Every deposit ends one of three ways. There is no fourth path where somebody
+          quietly takes the money early.
         </p>
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
-          <article className="rounded-3xl bg-pine p-6 text-cream">
-            <h3 className="text-lg font-bold">Booking goes well</h3>
-            <p className="mt-2 leading-relaxed text-cream/85">
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <article className="card-lift rounded-[2rem] bg-pine p-8 text-cream">
+            <span className="stamp text-sm text-amber-bright">Released</span>
+            <h3 className="mt-7 text-2xl font-black leading-tight">Booking goes well</h3>
+            <p className="mt-3 leading-relaxed text-cream/85">
               Service happens. Customer gives the completion code. Business claims the
               deposit at or after service time.
             </p>
           </article>
-          <article className="rounded-3xl border border-pine/10 bg-white p-6 shadow-sm">
-            <h3 className="text-lg font-bold text-pine">Customer cancels early</h3>
-            <p className="mt-2 leading-relaxed text-ink-soft">
-              Before the cancellation deadline, customer reclaims the full deposit. After
-              that deadline, neither side can take it until service time. That locked period
-              protects the date.
+          <article className="card-lift rounded-[2rem] bg-white p-8 ring-1 ring-pine/10">
+            <span className="stamp text-sm text-pine">Reclaimed</span>
+            <h3 className="mt-7 text-2xl font-black leading-tight text-pine">
+              Customer cancels early
+            </h3>
+            <p className="mt-3 leading-relaxed text-ink-soft">
+              Before the cancellation deadline, customer reclaims in full. Plans change,
+              nobody is punished for saying so early.
             </p>
           </article>
-          <article className="rounded-3xl border border-pine/10 bg-white p-6 shadow-sm">
-            <h3 className="text-lg font-bold text-pine">Business no-shows</h3>
-            <p className="mt-2 leading-relaxed text-ink-soft">
-              Business never claims. After the grace window ends, customer reclaim opens
-              again. A vanished vendor does not keep the deposit too.
+          <article className="card-lift rounded-[2rem] bg-amber-soft p-8 ring-1 ring-amber-warm/30">
+            <span className="stamp text-sm text-stamp">Reclaimed after grace</span>
+            <h3 className="mt-7 text-2xl font-black leading-tight text-pine">
+              Business no-shows
+            </h3>
+            <p className="mt-3 leading-relaxed text-ink-soft">
+              Business never claims. Grace window ends, customer reclaim opens again. A
+              vanished vendor does not keep the deposit too.
             </p>
           </article>
-        </div>
-        <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-cream-deep/60 px-5 py-4 text-sm font-semibold text-pine">
-          <span>Your browser signs</span>
-          <span aria-hidden className="text-amber-warm">→</span>
-          <span>Horizon submits</span>
-          <span aria-hidden className="text-amber-warm">→</span>
-          <span>Stellar enforces the time rules</span>
-          <span className="w-full font-normal text-ink-soft sm:w-auto">
-            No Holdam server holds the deposit or your keys.
-          </span>
+          <article className="relative overflow-hidden rounded-[2rem] bg-pine-deep p-8 text-cream md:col-span-3 sm:p-10">
+            <div className="dot-grid absolute inset-0" aria-hidden />
+            <div className="relative flex flex-wrap items-center justify-between gap-6">
+              <div className="max-w-2xl">
+                <h3 className="text-2xl font-black leading-tight sm:text-3xl">
+                  The locked period is the point.
+                </h3>
+                <p className="mt-3 text-lg leading-relaxed text-cream/85">
+                  Between the cancellation deadline and service time, neither side can take
+                  the deposit. That is what makes holding the date safe, for both of you.
+                </p>
+              </div>
+              <span className="stamp text-2xl text-amber-bright">Neither side</span>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section className="mt-4 grid gap-8 lg:grid-cols-[1fr_440px]">
-        <div className="space-y-6">
-          <div className="rounded-3xl bg-pine p-7 text-cream sm:p-9">
-            <h2 className="text-2xl font-bold sm:text-3xl">The trust problem is daily bread</h2>
-            <p className="mt-4 leading-relaxed text-cream/85">
-              Small businesses in Nigeria hold dates on promises. Customers send deposits to
-              strangers and pray. A no-show costs the business a full Saturday. A vanished
-              vendor costs the customer the party itself.
-            </p>
-            <p className="mt-4 leading-relaxed text-cream/85">
-              Holdam replaces screenshots and hope with rules both sides can see before money
-              moves. Every lock, claim and reclaim is a Stellar transaction anyone can
-              verify.
-            </p>
-            <ul className="mt-6 space-y-3 text-cream/90">
-              <li className="flex gap-3">
-                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-warm" />
-                Early claim attempts are rejected by the Stellar network itself.
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-warm" />
-                Built on transparent rules, powered by Stellar claimable balances.
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-warm" />
-                Real bookings would use days and stablecoins. This demo uses minutes and test
-                XLM.
-              </li>
-            </ul>
+      {/* Create booking, product panel */}
+      <section id="create" className="relative bg-pine text-cream">
+        <div className="dot-grid absolute inset-0" aria-hidden />
+        <div className="relative mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 className="max-w-2xl text-[clamp(2.2rem,5.5vw,4rem)] font-black leading-[1.02] tracking-tight">
+              Lock a test deposit. <span className="text-amber-bright">Watch the rules hold.</span>
+            </h2>
+            <span className="rounded-full bg-amber-bright px-4 py-1.5 text-sm font-black text-pine-deep">
+              Testnet demo, no real money
+            </span>
           </div>
-
-          <div className="rounded-3xl border border-pine/10 bg-white p-6 shadow-sm sm:p-7">
-            <h2 className="text-xl font-bold text-pine">Judge path, two minutes</h2>
-            <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-ink-soft">
-              <li>Keep the Lagos caterer preset or edit it, review the summary, lock the deposit.</li>
-              <li>Open the booking page. Note the completion code, status and explorer link.</li>
-              <li>As Customer, reclaim inside the cancellation window. That proves the refund path.</li>
-              <li>
-                Create a second booking with short windows, wait for service time, switch to
-                Business, enter the code, claim. Open both explorer links to verify on chain.
-              </li>
-            </ol>
-          </div>
-        </div>
-
-        <div id="create" className="h-fit rounded-3xl border border-pine/10 bg-white p-6 shadow-sm sm:p-7">
-          <h2 className="text-xl font-bold text-pine">Create a protected booking</h2>
-          <p className="mt-1 text-sm text-ink-soft">
-            Testnet demo with a Lagos caterer preset. Change anything, review the summary,
-            then lock it.
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-cream/85">
+            Lagos caterer preset loaded. Change anything, review the slip, then lock it.
+            Real bookings would use days and stablecoins. This demo uses minutes and test
+            XLM so you can click through.
           </p>
 
-          {created ? (
-            <div className="mt-6 space-y-4">
-              <div className="rounded-2xl bg-amber-soft p-5">
-                <p className="font-bold text-pine">Deposit locked on Stellar testnet</p>
-                <p className="mt-2 text-sm text-ink-soft">
-                  Customer completion code. The customer gives this to the business after the
-                  service is done.
+          <div className="mt-12 rounded-[2rem] bg-paper p-6 text-ink shadow-[0_30px_60px_rgba(0,0,0,0.35)] sm:p-10">
+            {created ? (
+              <div className="mx-auto max-w-2xl space-y-5 text-center">
+                <span className="stamp text-xl text-stamp">Locked</span>
+                <h3 className="text-3xl font-black tracking-tight text-pine">
+                  Deposit locked on Stellar testnet
+                </h3>
+                <p className="leading-relaxed text-ink-soft">
+                  Customer completion code. The customer gives this to the business after
+                  the service is done.
                 </p>
-                <p className="mt-2 text-4xl font-bold tracking-[0.2em] text-pine">{created.code}</p>
+                <p className="rounded-3xl bg-amber-soft px-6 py-6 text-5xl font-black tracking-[0.2em] text-pine">
+                  {created.code}
+                </p>
+                <p className="break-all text-sm text-ink-soft">
+                  Lock transaction{" "}
+                  <a
+                    className="font-bold text-pine underline"
+                    href={explorerTxUrl(created.booking.createTxHash)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    view on Stellar explorer
+                  </a>
+                </p>
+                <div className="flex flex-wrap justify-center gap-3">
+                  <Link
+                    href={`/booking?d=${encodeBooking(created.booking)}`}
+                    className="rounded-full bg-pine px-7 py-3.5 font-black text-amber-soft transition hover:bg-pine-soft"
+                  >
+                    Open the booking page
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCreated(null);
+                      setStep("idle");
+                    }}
+                    className="rounded-full border-2 border-pine/25 px-7 py-3.5 font-bold text-pine"
+                  >
+                    Create another booking
+                  </button>
+                </div>
               </div>
-              <p className="break-all text-sm text-ink-soft">
-                Lock transaction{" "}
-                <a
-                  className="font-semibold text-pine underline"
-                  href={explorerTxUrl(created.booking.createTxHash)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  view on Stellar explorer
-                </a>
-              </p>
-              <Link
-                href={`/booking?d=${encodeBooking(created.booking)}`}
-                className="block rounded-full bg-pine px-6 py-3 text-center font-semibold text-amber-soft transition hover:bg-pine-soft"
-              >
-                Open the booking page
-              </Link>
+            ) : (
+              <form onSubmit={handleCreate} className="grid gap-10 lg:grid-cols-[1fr_380px]">
+                <div className="space-y-5">
+                  <div>
+                    <label htmlFor="business" className={labelClass}>Business name</label>
+                    <input id="business" className={inputClass} value={businessName} onChange={(e) => setBusinessName(e.target.value)} />
+                  </div>
+                  <div>
+                    <label htmlFor="service" className={labelClass}>Service booked</label>
+                    <input id="service" className={inputClass} value={service} onChange={(e) => setService(e.target.value)} />
+                  </div>
+                  <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2">
+                    <div>
+                      <label htmlFor="customer" className={labelClass}>Customer name</label>
+                      <input id="customer" className={inputClass} value={customerName} onChange={(e) => setCustomerName(e.target.value)} />
+                    </div>
+                    <div>
+                      <label htmlFor="amount" className={labelClass}>Booking deposit</label>
+                      <input id="amount" className={inputClass} inputMode="decimal" value={amountXlm} onChange={(e) => setAmountXlm(e.target.value)} />
+                      <p className="mt-1.5 text-xs font-semibold text-ink-soft">Test XLM, no real value.</p>
+                    </div>
+                  </div>
+
+                  <fieldset className="space-y-4">
+                    <legend className="text-base font-black text-pine">Booking conditions</legend>
+                    <p className="text-sm leading-relaxed text-ink-soft">
+                      Demo minutes, real dates underneath. Cancel by Wednesday, serve on
+                      Saturday, grace ends Monday in a real booking.
+                    </p>
+                    <div className="grid gap-4 sm:grid-cols-3">
+                      <div>
+                        <label htmlFor="cancel" className={labelClass}>
+                          Cancellation deadline, minutes from now
+                        </label>
+                        <input id="cancel" type="number" min={1} className={inputClass} value={cancelMinutes} onChange={(e) => setCancelMinutes(Number(e.target.value))} />
+                        <p className="mt-1.5 text-xs font-semibold text-ink-soft">
+                          Reclaim until {nowSec ? formatTime(cancelAt) : "the deadline set"}.
+                        </p>
+                      </div>
+                      <div>
+                        <label htmlFor="service-time" className={labelClass}>
+                          Service time, minutes from now
+                        </label>
+                        <input id="service-time" type="number" min={2} className={inputClass} value={serviceMinutes} onChange={(e) => setServiceMinutes(Number(e.target.value))} />
+                        <p className="mt-1.5 text-xs font-semibold text-ink-soft">
+                          Claim from {nowSec ? formatTime(serviceAt) : "service time"}, with code.
+                        </p>
+                      </div>
+                      <div>
+                        <label htmlFor="grace" className={labelClass}>
+                          No-show grace ends, minutes from now
+                        </label>
+                        <input id="grace" type="number" min={3} className={inputClass} value={graceMinutes} onChange={(e) => setGraceMinutes(Number(e.target.value))} />
+                        <p className="mt-1.5 text-xs font-semibold text-ink-soft">
+                          No-show reclaim after {nowSec ? formatTime(graceAt) : "grace ends"}.
+                        </p>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  {busy && (
+                    <div className="rounded-2xl bg-cream p-4 font-semibold text-pine" role="status">
+                      <span className="mr-2 inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-amber-warm" />
+                      {stepLabels[step as keyof typeof stepLabels]}
+                    </div>
+                  )}
+                  {error && (
+                    <div className="rounded-2xl bg-red-50 p-4 font-semibold text-red-900" role="alert">
+                      {error}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={busy}
+                    className="w-full rounded-full bg-pine px-7 py-4 text-lg font-black text-amber-soft shadow-[0_6px_0_#d97706] transition hover:translate-y-0.5 hover:shadow-[0_3px_0_#d97706] disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {busy ? "Locking deposit..." : "Lock deposit on Stellar testnet"}
+                  </button>
+                  <p className="text-xs leading-relaxed text-ink-soft">
+                    Demo accounts are generated in your browser, funded by friendbot. Testnet
+                    keys stay in localStorage on this device only, never on a server.
+                  </p>
+                </div>
+
+                {/* Live summary as receipt */}
+                <aside className="h-fit lg:sticky lg:top-8" aria-label="Review before you lock">
+                  <div className="rotate-1 rounded-t-2xl bg-cream shadow-lg ring-1 ring-pine/10">
+                    <div className="p-6">
+                      <p className="font-mono text-xs font-bold tracking-[0.25em] text-ink-soft">
+                        REVIEW BEFORE YOU LOCK
+                      </p>
+                      <p className="mt-3 text-xl font-black leading-tight text-pine">
+                        {businessName || "The business"}
+                      </p>
+                      <p className="text-sm text-ink-soft">{service || "The service"}</p>
+                      <div className="my-5 border-t-2 border-dashed border-pine/20" />
+                      <dl className="space-y-3 font-mono text-[13px]">
+                        <div className="flex justify-between gap-3">
+                          <dt className="text-ink-soft">CUSTOMER</dt>
+                          <dd className="text-right font-bold">{customerName || "Customer"}</dd>
+                        </div>
+                        <div className="flex justify-between gap-3">
+                          <dt className="text-ink-soft">CANCEL BY</dt>
+                          <dd className="text-right font-bold">{nowSec ? formatTime(cancelAt) : "Set deadline"}</dd>
+                        </div>
+                        <div className="flex justify-between gap-3">
+                          <dt className="text-ink-soft">SERVICE</dt>
+                          <dd className="text-right font-bold">{nowSec ? formatTime(serviceAt) : "Set service"}</dd>
+                        </div>
+                        <div className="flex justify-between gap-3">
+                          <dt className="text-ink-soft">GRACE ENDS</dt>
+                          <dd className="text-right font-bold">{nowSec ? formatTime(graceAt) : "Set grace"}</dd>
+                        </div>
+                      </dl>
+                      <div className="my-5 border-t-2 border-dashed border-pine/20" />
+                      <p className="text-4xl font-black tracking-tight text-pine">
+                        {amountXlm || "0"} <span className="text-base">test XLM</span>
+                      </p>
+                      <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-soft">
+                        <li>Early cancel, full reclaim.</li>
+                        <li>Locked period, neither side can take it.</li>
+                        <li>Service done plus code, business claims.</li>
+                        <li>No-show past grace, customer reclaims.</li>
+                      </ul>
+                      <p className="mt-4 text-xs font-semibold text-ink-soft">
+                        Written into Stellar at lock. Cannot be edited after.
+                      </p>
+                    </div>
+                    <div className="receipt-edge rotate-180" aria-hidden />
+                  </div>
+                </aside>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Judge path plus reset */}
+      <section className="mx-auto grid w-full max-w-7xl gap-6 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:py-24">
+        <div className="rounded-[2rem] bg-white p-8 ring-1 ring-pine/10 sm:p-10">
+          <h2 className="text-3xl font-black tracking-tight text-pine">
+            Judge path, two minutes
+          </h2>
+          <ol className="mt-7 space-y-5">
+            {[
+              "Keep the Lagos caterer preset, review the slip, lock the deposit.",
+              "Open the booking page. Note the code, status, explorer link.",
+              "As Customer, reclaim inside the cancellation window. Refund path proven.",
+              "Second booking, short windows. Wait for service time, switch to Business, enter the code, claim. Verify both on chain.",
+            ].map((item, i) => (
+              <li key={item} className="flex gap-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-pine font-black text-amber-bright">
+                  {i + 1}
+                </span>
+                <p className="leading-relaxed text-ink-soft">{item}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="rounded-[2rem] bg-cream-deep/70 p-8 sm:p-10">
+          <h2 className="text-3xl font-black tracking-tight text-pine">Reset demo</h2>
+          <p className="mt-4 leading-relaxed text-ink-soft">
+            Clears demo keys, completion codes, booking records from this browser. Warning,
+            after reset this app can no longer claim or reclaim deposits created here. The
+            deposits still exist on Stellar testnet.
+          </p>
+          {resetDone ? (
+            <p className="mt-6 font-black text-pine" role="status">
+              Demo data cleared from this browser.
+            </p>
+          ) : resetArmed ? (
+            <div className="mt-6 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => {
+                  clearDemoData();
+                  setResetDone(true);
+                  setResetArmed(false);
                   setCreated(null);
                   setStep("idle");
                 }}
-                className="w-full rounded-full border border-pine/25 px-6 py-3 font-semibold text-pine"
+                className="rounded-full bg-red-700 px-6 py-3 font-black text-white"
               >
-                Create another booking
+                Yes, clear demo data
+              </button>
+              <button
+                type="button"
+                onClick={() => setResetArmed(false)}
+                className="rounded-full border-2 border-pine/25 bg-white px-6 py-3 font-bold text-pine"
+              >
+                Keep my demo data
               </button>
             </div>
           ) : (
-            <form onSubmit={handleCreate} className="mt-6 space-y-4">
-              <div>
-                <label htmlFor="business" className={labelClass}>Business name</label>
-                <input id="business" className={inputClass} value={businessName} onChange={(e) => setBusinessName(e.target.value)} />
-              </div>
-              <div>
-                <label htmlFor="service" className={labelClass}>Service booked</label>
-                <input id="service" className={inputClass} value={service} onChange={(e) => setService(e.target.value)} />
-              </div>
-              <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
-                <div>
-                  <label htmlFor="customer" className={labelClass}>Customer name</label>
-                  <input id="customer" className={inputClass} value={customerName} onChange={(e) => setCustomerName(e.target.value)} />
-                </div>
-                <div>
-                  <label htmlFor="amount" className={labelClass}>Booking deposit</label>
-                  <input id="amount" className={inputClass} inputMode="decimal" value={amountXlm} onChange={(e) => setAmountXlm(e.target.value)} />
-                  <p className="mt-1 text-xs text-ink-soft">Test XLM, no real value.</p>
-                </div>
-              </div>
-
-              <fieldset className="space-y-3">
-                <legend className="text-sm font-semibold text-pine">Booking conditions</legend>
-                <p className="text-sm text-ink-soft">
-                  Demo uses minutes so you can click through. Real bookings use dates, cancel
-                  by Wednesday, serve on Saturday, grace ends Monday.
-                </p>
-                <div>
-                  <label htmlFor="cancel" className={labelClass}>
-                    Cancellation deadline, minutes from now
-                  </label>
-                  <input id="cancel" type="number" min={1} className={inputClass} value={cancelMinutes} onChange={(e) => setCancelMinutes(Number(e.target.value))} />
-                  <p className="mt-1 text-xs text-ink-soft">
-                    Customer can reclaim until {nowSec ? formatTime(cancelAt) : "the deadline you set"}.
-                  </p>
-                </div>
-                <div>
-                  <label htmlFor="service-time" className={labelClass}>
-                    Service time, minutes from now
-                  </label>
-                  <input id="service-time" type="number" min={2} className={inputClass} value={serviceMinutes} onChange={(e) => setServiceMinutes(Number(e.target.value))} />
-                  <p className="mt-1 text-xs text-ink-soft">
-                    Business can claim from {nowSec ? formatTime(serviceAt) : "service time"} with the completion code.
-                  </p>
-                </div>
-                <div>
-                  <label htmlFor="grace" className={labelClass}>
-                    No-show grace ends, minutes from now
-                  </label>
-                  <input id="grace" type="number" min={3} className={inputClass} value={graceMinutes} onChange={(e) => setGraceMinutes(Number(e.target.value))} />
-                  <p className="mt-1 text-xs text-ink-soft">
-                    If the business never claims, customer reclaims after {nowSec ? formatTime(graceAt) : "grace ends"}.
-                  </p>
-                </div>
-              </fieldset>
-
-              <div className="rounded-2xl bg-cream p-4 text-sm leading-relaxed">
-                <p className="font-bold text-pine">Review before you lock</p>
-                <ul className="mt-2 space-y-1.5 text-ink-soft">
-                  <li>
-                    <span className="font-semibold text-pine">{customerName || "Customer"}</span>{" "}
-                    locks{" "}
-                    <span className="font-semibold text-pine">{amountXlm || "0"} test XLM</span>{" "}
-                    for {service || "the service"} with {businessName || "the business"}.
-                  </li>
-                  <li>Cancel and reclaim in full until {nowSec ? formatTime(cancelAt) : "the cancellation deadline"}.</li>
-                  <li>
-                    Locked period after that. Neither side can take the deposit until{" "}
-                    {nowSec ? formatTime(serviceAt) : "service time"}.
-                  </li>
-                  <li>Business claims from {nowSec ? formatTime(serviceAt) : "service time"} with the completion code.</li>
-                  <li>Business no-shows, customer reclaims after {nowSec ? formatTime(graceAt) : "grace ends"}.</li>
-                </ul>
-                <p className="mt-2 text-xs text-ink-soft">
-                  These conditions are written into Stellar when you lock. They cannot be
-                  edited after.
-                </p>
-              </div>
-
-              {busy && (
-                <div className="rounded-2xl bg-cream p-4 text-sm font-medium text-pine" role="status">
-                  <span className="mr-2 inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-amber-warm" />
-                  {stepLabels[step as keyof typeof stepLabels]}
-                </div>
-              )}
-              {error && (
-                <div className="rounded-2xl bg-red-50 p-4 text-sm font-medium text-red-900" role="alert">
-                  {error}
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={busy}
-                className="w-full rounded-full bg-pine px-6 py-3.5 font-semibold text-amber-soft transition hover:bg-pine-soft disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {busy ? "Locking deposit..." : "Lock deposit on Stellar testnet"}
-              </button>
-              <p className="text-xs leading-relaxed text-ink-soft">
-                Demo accounts are generated in your browser and funded by friendbot. Their
-                testnet keys stay in localStorage on this device only, never on a server.
-              </p>
-            </form>
+            <button
+              type="button"
+              onClick={() => setResetArmed(true)}
+              className="mt-6 rounded-full border-2 border-pine/25 bg-white px-6 py-3 font-bold text-pine"
+            >
+              Reset demo data
+            </button>
           )}
-        </div>
-      </section>
-
-      <section className="py-12">
-        <h2 className="text-2xl font-bold text-pine sm:text-3xl">Questions both sides ask</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {faqs.map((faq) => (
-            <article
-              key={faq.q}
-              className="rounded-3xl border border-pine/10 bg-white/80 p-6 shadow-sm"
-            >
-              <h3 className="font-bold text-pine">{faq.q}</h3>
-              <p className="mt-2 leading-relaxed text-ink-soft">{faq.a}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="rounded-3xl border border-pine/10 bg-white p-6 shadow-sm sm:p-7">
-        <h2 className="text-xl font-bold text-pine">Reset demo</h2>
-        <p className="mt-2 max-w-2xl leading-relaxed text-ink-soft">
-          Clears demo keys, completion codes and booking records from this browser. Warning,
-          after reset this app can no longer claim or reclaim testnet deposits created here,
-          because the demo keys are gone. The deposits still exist on Stellar testnet.
-        </p>
-        {resetDone ? (
-          <p className="mt-4 font-semibold text-pine" role="status">
-            Demo data cleared from this browser.
+          <p className="mt-8 border-t-2 border-dashed border-pine/20 pt-6 leading-relaxed text-ink-soft">
+            Early claim attempts are rejected by the Stellar network itself. Every lock,
+            claim, reclaim is a transaction anyone can verify.
           </p>
-        ) : resetArmed ? (
-          <div className="mt-4 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                clearDemoData();
-                setResetDone(true);
-                setResetArmed(false);
-                setCreated(null);
-                setStep("idle");
-              }}
-              className="rounded-full bg-red-700 px-6 py-3 font-semibold text-white"
-            >
-              Yes, clear demo data
-            </button>
-            <button
-              type="button"
-              onClick={() => setResetArmed(false)}
-              className="rounded-full border border-pine/25 px-6 py-3 font-semibold text-pine"
-            >
-              Keep my demo data
-            </button>
+        </div>
+      </section>
+
+      {/* FAQ accordion */}
+      <section className="bg-white">
+        <div className="mx-auto w-full max-w-4xl px-5 py-20 sm:px-8 lg:py-28">
+          <h2 className="text-center text-[clamp(2.2rem,5.5vw,3.6rem)] font-black leading-[1.02] tracking-tight text-pine">
+            Questions both sides ask
+          </h2>
+          <p className="mt-4 text-center text-lg text-ink-soft">
+            Straight answers, including the limits.
+          </p>
+          <div className="mt-12 border-t-2 border-pine/10">
+            {faqs.map((faq, i) => {
+              const open = openFaq === i;
+              return (
+                <div key={faq.q} className="border-b-2 border-pine/10">
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      aria-controls={`faq-panel-${i}`}
+                      id={`faq-button-${i}`}
+                      onClick={() => setOpenFaq(open ? null : i)}
+                      className="flex w-full items-center justify-between gap-6 py-6 text-left"
+                    >
+                      <span className={`text-lg font-black leading-snug sm:text-xl ${open ? "text-amber-warm" : "text-pine"}`}>
+                        {faq.q}
+                      </span>
+                      <span
+                        aria-hidden
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-2xl font-black transition ${
+                          open ? "rotate-45 bg-amber-bright text-pine-deep" : "bg-cream-deep text-pine"
+                        }`}
+                      >
+                        +
+                      </span>
+                    </button>
+                  </h3>
+                  <div
+                    id={`faq-panel-${i}`}
+                    role="region"
+                    aria-labelledby={`faq-button-${i}`}
+                    data-open={open}
+                    className="faq-panel"
+                  >
+                    <div>
+                      <p className="max-w-3xl pb-7 text-base leading-relaxed text-ink-soft sm:text-lg">
+                        {faq.a}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setResetArmed(true)}
-            className="mt-4 rounded-full border border-pine/25 px-6 py-3 font-semibold text-pine"
+        </div>
+      </section>
+
+      {/* Closing CTA, carousel last slide */}
+      <section className="relative overflow-hidden bg-amber-bright text-pine-deep">
+        <div className="dot-grid-light absolute inset-0" aria-hidden />
+        <div className="relative mx-auto w-full max-w-7xl px-5 py-24 text-center sm:px-8 lg:py-32">
+          <p className="stamp text-base text-pine-deep">Holdam</p>
+          <h2 className="mx-auto mt-8 max-w-4xl text-[clamp(2.8rem,8vw,6rem)] font-black leading-[0.98] tracking-tight">
+            Lock the date. Keep the peace.
+          </h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg font-semibold leading-relaxed">
+            One test booking. Two minutes. Rules you can watch hold on chain.
+          </p>
+          <a
+            href="#create"
+            className="mt-10 inline-block rounded-full bg-pine px-9 py-4 text-lg font-black text-amber-soft shadow-[0_6px_0_#07271e] transition hover:translate-y-0.5 hover:shadow-[0_3px_0_#07271e]"
           >
-            Reset demo data
-          </button>
-        )}
+            Create a test booking
+          </a>
+        </div>
       </section>
     </div>
   );

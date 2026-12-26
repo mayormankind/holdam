@@ -3,10 +3,14 @@
 @theme inline {
   --color-cream: #fbf6ec;
   --color-cream-deep: #f3ead8;
+  --color-paper: #fffdf7;
   --color-pine: #0e3b2e;
+  --color-pine-deep: #07271e;
   --color-pine-soft: #14532d;
   --color-amber-warm: #d97706;
+  --color-amber-bright: #f5a623;
   --color-amber-soft: #fef3c7;
+  --color-stamp: #b91c1c;
   --color-ink: #1c1917;
   --color-ink-soft: #57534e;
   --font-sans: var(--font-geist-sans);
@@ -21,8 +25,87 @@ body {
   background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: clip;
 }
 
 ::selection {
   background: #fde68a;
+}
+
+/* Poster texture: faint dot grid on dark blocks */
+.dot-grid {
+  background-image: radial-gradient(rgba(254, 243, 199, 0.14) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+.dot-grid-light {
+  background-image: radial-gradient(rgba(14, 59, 46, 0.1) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+/* Rubber stamp */
+.stamp {
+  display: inline-block;
+  border: 3px solid currentColor;
+  border-radius: 6px;
+  padding: 0.15em 0.55em;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.92 0.08'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Receipt perforated edge */
+.receipt-edge {
+  height: 12px;
+  background-image: radial-gradient(circle at 8px 0, transparent 7px, var(--color-paper) 7.5px);
+  background-size: 20px 12px;
+  background-repeat: repeat-x;
+}
+.barcode {
+  height: 40px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #1c1917 0 2px, transparent 2px 5px,
+    #1c1917 5px 8px, transparent 8px 11px,
+    #1c1917 11px 12px, transparent 12px 16px,
+    #1c1917 16px 19px, transparent 19px 22px
+  );
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 28s linear infinite;
+  will-change: transform;
+}
+
+/* Accordion open and close */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+.faq-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.faq-panel > div {
+  overflow: hidden;
+}
+
+.card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none; }
+  .faq-panel, .card-lift { transition: none; }
+  .card-lift:hover { transform: none; }
 }
