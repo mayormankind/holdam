@@ -1,5 +1,7 @@
 # Holdam
 
+![Holdam logo](public/logo.svg)
+
 Booking deposits neither side can run away with.
 
 Agree the terms. Lock the deposit. The agreed rules, not trust, decide when the money is released or returned. The customer can reclaim before the cancellation deadline. The business can claim at or after service time with a customer completion code. If the business no-shows, the customer can reclaim after the grace window. Powered by Stellar claimable balances, where early claims are rejected by the network itself.
